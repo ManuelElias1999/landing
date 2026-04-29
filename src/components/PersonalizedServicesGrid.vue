@@ -2,7 +2,9 @@
   <section class="personalized-services-grid" ref="sectionRef">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-headline">{{ t('personalizedServices.title') }}</h2>
+        <h2 class="section-headline">
+          {{ currentLanguage === 'es' ? 'Áreas de especialización' : 'Areas of Expertise' }}
+        </h2>
       </div>
       
       <div class="services-grid" ref="gridRef">
@@ -57,7 +59,7 @@ import { ref, onMounted, defineComponent, h } from 'vue'
 import { useLanguage } from '@/composables/useLanguage'
 import LeadCaptureModal from './popups/LeadCaptureModal.vue'
 
-const { t } = useLanguage()
+const { t, currentLanguage } = useLanguage()
 
 const CALENDLY_URL = 'https://calendly.com/agency-skylos-solutions'
 const isModalOpen = ref(false)
@@ -312,60 +314,60 @@ const ScaleIcon = defineComponent({
 const services = ref<ServiceItem[]>([
   {
     id: 'ai-automations',
-    title: 'AUTOMATE PROCESSES',
-    highlightedWord: 'PROCESSES',
+    title: 'AUTOMATIZACIÓN CON IA',
+    highlightedWord: 'IA',
     highlightColor: '#f59e0b',
-    description: 'Streamline workflows and maximize efficiency across your organization with intelligent automation',
+    description: 'Automatizamos procesos de comunicación, soporte y gestión interna para mejorar eficiencia operativa.',
     icon: 'automation-icon',
     iconColor: '#f59e0b',
     gridArea: 'auto-span-1'
   },
   {
     id: 'ai-data-analysis',
-    title: 'ANALYZE DATA',
-    highlightedWord: 'DATA',
+    title: 'ANÁLISIS AVANZADO DE DATOS',
+    highlightedWord: 'DATOS',
     highlightColor: '#8b5cf6',
-    description: 'Transform raw data into actionable insights and business intelligence with AI analytics',
+    description: 'Identificamos patrones, oportunidades y puntos críticos a partir de información interna y operativa.',
     icon: 'analytics-icon',
     iconColor: '#8b5cf6',
     gridArea: 'auto-span-2'
   },
   {
     id: 'ai-conversational-agents',
-    title: 'ENHANCE CUSTOMER EXPERIENCE',
-    highlightedWord: 'CUSTOMER EXPERIENCE',
+    title: 'AGENTES CONVERSACIONALES INTELIGENTES',
+    highlightedWord: 'INTELIGENTES',
     highlightColor: '#10b981',
-    description: 'Deliver personalized customer interactions with intelligent conversational AI agents',
+    description: 'Creamos agentes para atención, soporte, ventas y automatización de tareas dentro de la empresa.',
     icon: 'customer-icon',
     iconColor: '#10b981',
     gridArea: 'auto-span-1'
   },
   {
-    id: 'ai-agents',
-    title: 'AI AGENTS',
-    highlightedWord: 'AI AGENTS',
+    id: 'data-privacy',
+    title: 'SEGURIDAD Y PRIVACIDAD DE DATOS',
+    highlightedWord: 'PRIVACIDAD',
     highlightColor: '#ef4444',
-    description: 'Deploy intelligent autonomous agents for complex decision-making and task automation',
+    description: 'Diseñamos soluciones que evitan exponer datos sensibles a modelos públicos, usando estructuras seguras.',
     icon: 'trends-icon',
     iconColor: '#ef4444',
     gridArea: 'auto-span-1'
   },
   {
-    id: 'ai-operations-optimizations',
-    title: 'OPTIMIZE OPERATIONS',
-    highlightedWord: 'OPERATIONS',
+    id: 'smart-contracts',
+    title: 'SMART CONTRACTS & AUTOMATION',
+    highlightedWord: 'AUTOMATION',
     highlightColor: '#3b82f6',
-    description: 'Enhance operational efficiency and reduce costs with AI-driven optimization strategies',
+    description: 'Implementamos contratos inteligentes para automatizar acuerdos, pagos y procesos sin intermediarios.',
     icon: 'operations-icon',
     iconColor: '#3b82f6',
     gridArea: 'auto-span-2'
   },
   {
-    id: 'web3-solutions',
-    title: 'WEB3 SOLUTIONS',
-    highlightedWord: 'WEB3 SOLUTIONS',
+    id: 'blockchain-solutions',
+    title: 'TOKENIZACIÓN Y BLOCKCHAIN',
+    highlightedWord: 'BLOCKCHAIN',
     highlightColor: '#6366f1',
-    description: 'Build decentralized applications and blockchain solutions for the future of business',
+    description: 'Desarrollamos plataformas para activos digitales, tokenización, DeFi y soluciones descentralizadas.',
     icon: 'scale-icon',
     iconColor: '#6366f1',
     gridArea: 'auto-span-1'
@@ -423,7 +425,7 @@ const handleServiceClick = (service: ServiceItem): void => {
 
 const handleLeadSubmit = (data: any) => {
   isModalOpen.value = false
-  const message = `I am interested in the ${selectedService.value} solution.
+  const message = `I am interested in learning more about Skylos and the ${selectedService.value} solution.
   
 Name: ${data.name}
 Email: ${data.email}

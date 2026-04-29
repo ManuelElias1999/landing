@@ -40,8 +40,17 @@ const { t, currentLanguage } = useLanguage()
 const CALENDLY_URL = 'https://calendly.com/agency-skylos-solutions'
 const isModalOpen = ref(false)
 
-const ctaText = computed(() => t('header.cta'))
-const ctaTextShort = computed(() => t('header.ctaShort') || t('header.cta'))
+const ctaText = computed(() =>
+  currentLanguage.value === 'es'
+    ? 'Automatiza tu empresa'
+    : 'Automate your business'
+)
+
+const ctaTextShort = computed(() =>
+  currentLanguage.value === 'es'
+    ? 'Consulta'
+    : 'Consult'
+)
 
 const handleCtaClick = () => {
   isModalOpen.value = true
@@ -49,7 +58,7 @@ const handleCtaClick = () => {
 
 const handleLeadSubmit = (data: any) => {
   isModalOpen.value = false
-  const message = `I am interested in implementing AI solutions.
+  const message = `I am interested in automating my business processes using AI and Blockchain.
   
 Name: ${data.name}
 Email: ${data.email}

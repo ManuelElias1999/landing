@@ -7,31 +7,59 @@
     
     <div class="container">
       <div class="process-header">
-        <h2 class="process-title">{{ t('process.title') }}</h2>
+        <h2 class="process-title">
+          {{ currentLanguage === 'es' ? 'Cómo trabajamos' : 'How we work' }}
+        </h2>
+
         <p class="process-subtitle">
-          {{ t('process.subtitle') }}
+          {{
+            currentLanguage === 'es'
+              ? 'Nuestro enfoque combina estrategia, ejecución y resultados medibles en cada proyecto.'
+              : 'Our approach combines strategy, execution, and measurable results in every project.'
+          }}
         </p>
       </div>
       <div class="process-steps">
         <div class="process-step">
           <div class="step-number">01</div>
-          <h3 class="step-title">{{ t('process.steps.discovery.title') }}</h3>
+          <h3 class="step-title">
+            {{ currentLanguage === 'es' ? 'Entendemos tu negocio' : 'We understand your business' }}
+          </h3>
+
           <p class="step-description">
-            {{ t('process.steps.discovery.description') }}
+            {{
+              currentLanguage === 'es'
+                ? 'Analizamos tus procesos, objetivos y necesidades para identificar oportunidades reales de mejora.'
+                : 'We analyze your processes, goals, and needs to identify real opportunities for improvement.'
+            }}
           </p>
         </div>
         <div class="process-step">
           <div class="step-number">02</div>
-          <h3 class="step-title">{{ t('process.steps.development.title') }}</h3>
+          <h3 class="step-title">
+            {{ currentLanguage === 'es' ? 'Diseñamos la solución' : 'We design the solution' }}
+          </h3>
+
           <p class="step-description">
-            {{ t('process.steps.development.description') }}
+            {{
+              currentLanguage === 'es'
+                ? 'Creamos una estrategia personalizada combinando IA y Blockchain según tu caso de uso.'
+                : 'We create a tailored strategy combining AI and Blockchain based on your use case.'
+            }}
           </p>
         </div>
         <div class="process-step">
           <div class="step-number">03</div>
-          <h3 class="step-title">{{ t('process.steps.deployment.title') }}</h3>
+          <h3 class="step-title">
+            {{ currentLanguage === 'es' ? 'Implementamos y escalamos' : 'We implement and scale' }}
+          </h3>
+
           <p class="step-description">
-            {{ t('process.steps.deployment.description') }}
+            {{
+              currentLanguage === 'es'
+                ? 'Desarrollamos, implementamos y optimizamos la solución para generar resultados medibles.'
+                : 'We build, deploy, and optimize the solution to generate measurable results.'
+            }}
           </p>
         </div>
       </div>
@@ -45,7 +73,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLanguage } from '@/composables/useLanguage'
 
-const { t } = useLanguage()
+const { t, currentLanguage } = useLanguage()
 
 // Register ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger)

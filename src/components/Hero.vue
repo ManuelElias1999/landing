@@ -91,8 +91,17 @@ const { t, currentLanguage } = useLanguage()
 const router = useRouter()
 
 // Reactive translations
-const heroTitle = computed(() => t('hero.title'))
-const heroDescription = computed(() => t('hero.description'))
+const heroTitle = computed(() =>
+  currentLanguage.value === 'es'
+    ? 'Automatizamos procesos empresariales con IA y Blockchain de forma segura'
+    : 'We automate business processes with AI and Blockchain securely'
+)
+
+const heroDescription = computed(() =>
+  currentLanguage.value === 'es'
+    ? 'Transformamos tecnología compleja en resultados de negocio tangibles, diseñando soluciones personalizadas enfocadas en eficiencia, seguridad y crecimiento.'
+    : 'We turn complex technology into tangible business results by building custom solutions focused on efficiency, security, and growth.'
+)
 
 // Template refs
 const heroDecoration1 = ref<HTMLElement>()
@@ -212,43 +221,51 @@ const CustomerIcon = defineComponent({
 const services = computed<ServiceItem[]>(() => [
   {
     id: 'ai-automations',
-    title: t('hero.services.automateProcesses'),
-    highlightedWord: currentLanguage.value === 'es' ? 'procesos' : 'processes',
+    title: currentLanguage.value === 'es'
+      ? 'Automatización con IA'
+      : 'AI Automation',
+    highlightedWord: currentLanguage.value === 'es' ? 'IA' : 'AI',
     highlightColor: '#f59e0b',
-    description: 'Streamline workflows with AI automation',
+    description: 'Automatización de procesos empresariales con IA',
     icon: 'automation-icon',
     iconColor: '#f59e0b',
     idleImage: '/Images/correct images/technology (3).png',
     hoverImage: '/Images/correct images/technology (4).png'
   },
   {
-    id: 'ai-data-analysis',
-    title: t('hero.services.analyzeData'),
-    highlightedWord: currentLanguage.value === 'es' ? 'datos' : 'data',
-    highlightColor: '#8b5cf6',
-    description: 'Transform data into actionable insights',
-    icon: 'analytics-icon',
-    iconColor: '#8b5cf6',
-    idleImage: '/Images/correct images/technology (5).png',
-    hoverImage: '/Images/correct images/technology (7).png'
-  },
-  {
     id: 'ai-conversational-agents',
-    title: t('hero.services.enhanceCustomerExperience'),
-    highlightedWord: currentLanguage.value === 'es' ? 'experiencia del cliente' : 'customer experience',
+    title: currentLanguage.value === 'es'
+      ? 'Agentes conversacionales inteligentes'
+      : 'Intelligent Conversational Agents',
+    highlightedWord: currentLanguage.value === 'es' ? 'inteligentes' : 'Intelligent',
     highlightColor: '#10b981',
-    description: 'Personalize interactions at scale',
+    description: 'Agentes para atención, soporte y gestión interna',
     icon: 'customer-icon',
     iconColor: '#10b981',
     idleImage: '/Images/correct images/technology (1).png',
     hoverImage: '/Images/correct images/technology (2).png'
   },
   {
+    id: 'ai-data-analysis',
+    title: currentLanguage.value === 'es'
+      ? 'Análisis avanzado de datos'
+      : 'Advanced Data Analysis',
+    highlightedWord: currentLanguage.value === 'es' ? 'datos' : 'Data',
+    highlightColor: '#8b5cf6',
+    description: 'Identificación de patrones y oportunidades de negocio',
+    icon: 'analytics-icon',
+    iconColor: '#8b5cf6',
+    idleImage: '/Images/correct images/technology (5).png',
+    hoverImage: '/Images/correct images/technology (7).png'
+  },
+  {
     id: 'ai-agents',
-    title: t('hero.services.predictTrends'),
-    highlightedWord: currentLanguage.value === 'es' ? 'tendencias' : 'trends',
+    title: currentLanguage.value === 'es'
+      ? 'Seguridad y privacidad de datos'
+      : 'Data Security & Privacy',
+    highlightedWord: currentLanguage.value === 'es' ? 'privacidad' : 'Privacy',
     highlightColor: '#e74c3c',
-    description: 'Deploy intelligent autonomous agents',
+    description: 'Soluciones con enfoque en datos privados y entornos seguros',
     icon: 'analytics-icon',
     iconColor: '#e74c3c',
     idleImage: '/Images/correct images/technology (15).png',
@@ -256,10 +273,12 @@ const services = computed<ServiceItem[]>(() => [
   },
   {
     id: 'ai-operations-optimizations',
-    title: t('hero.services.optimizeOperations'),
-    highlightedWord: currentLanguage.value === 'es' ? 'operaciones' : 'operations',
+    title: currentLanguage.value === 'es'
+      ? 'Smart Contracts & Automation'
+      : 'Smart Contracts & Automation',
+    highlightedWord: 'Automation',
     highlightColor: '#3498db',
-    description: 'Maximize efficiency across systems',
+    description: 'Automatización de acuerdos y procesos mediante contratos inteligentes',
     icon: 'automation-icon',
     iconColor: '#3498db',
     idleImage: '/Images/correct images/technology (17).png',
@@ -267,10 +286,12 @@ const services = computed<ServiceItem[]>(() => [
   },
   {
     id: 'web3-solutions',
-    title: t('hero.services.scaleIntelligently'),
-    highlightedWord: currentLanguage.value === 'es' ? 'inteligentemente' : 'intelligently',
+    title: currentLanguage.value === 'es'
+      ? 'Tokenización y soluciones Blockchain'
+      : 'Tokenization & Blockchain Solutions',
+    highlightedWord: currentLanguage.value === 'es' ? 'Blockchain' : 'Blockchain',
     highlightColor: '#9b59b6',
-    description: 'Build decentralized blockchain solutions',
+    description: 'Activos digitales, tokenización, DeFi y soluciones descentralizadas',
     icon: 'customer-icon',
     iconColor: '#9b59b6',
     idleImage: '/Images/correct images/technology (22).png',
