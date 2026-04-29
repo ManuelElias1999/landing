@@ -1,0 +1,114 @@
+/* Font Face Declarations */
+@font-face {
+  font-family: 'Winner Sans';
+  src: url('../fonts/winner sans.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Colors */
+  --color-background: #eeeeee;
+  --color-primary: #2c3e50;
+  --color-secondary: #3498db;
+  --color-secondary-rgb: 52, 152, 219;
+  --color-accent: #e74c3c;
+  --color-text: #2c3e50;
+  --color-text-light: #7f8c8d;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-gray-100: #f8f9fa;
+  --color-gray-200: #e9ecef;
+  --color-gray-300: #dee2e6;
+  --color-gray-400: #ced4da;
+  --color-gray-500: #adb5bd;
+  --color-gray-600: #6c757d;
+  --color-gray-700: #495057;
+  --color-gray-800: #343a40;
+  --color-gray-900: #212529;
+
+  /* Typography */
+  --font-family-primary: 'Winner Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-secondary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-fallback: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Font sizes */
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.25rem;    /* 20px */
+  --font-size-2xl: 1.5rem;    /* 24px */
+  --font-size-3xl: 1.875rem;  /* 30px */
+  --font-size-4xl: 2.25rem;   /* 36px */
+  --font-size-5xl: 3rem;      /* 48px */
+  --font-size-6xl: 3.75rem;   /* 60px */
+
+  /* Font weights */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Line heights */
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.375;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose: 2;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;   /* 4px */
+  --spacing-sm: 0.5rem;    /* 8px */
+  --spacing-md: 1rem;      /* 16px */
+  --spacing-lg: 1.5rem;    /* 24px */
+  --spacing-xl: 2rem;      /* 32px */
+  --spacing-2xl: 3rem;     /* 48px */
+  --spacing-3xl: 4rem;     /* 64px */
+  --spacing-4xl: 6rem;     /* 96px */
+
+  /* Breakpoints */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* Border radius - Big Sur Style (Rounder) */
+  --border-radius-sm: 0.5rem;      /* 8px */
+  --border-radius-md: 0.75rem;     /* 12px */
+  --border-radius-lg: 1rem;        /* 16px */
+  --border-radius-xl: 1.5rem;      /* 24px */
+  --border-radius-2xl: 2rem;       /* 32px */
+  --border-radius-full: 9999px;
+
+  /* Shadows - Big Sur Style (Softer, deeper) */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08); /* Float effect */
+  --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.12); /* High float */
+  --shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.18); /* Deep depth */
+
+  /* Transitions */
+  --transition-fast: 150ms ease-in-out;
+  --transition-normal: 250ms ease-in-out;
+  --transition-slow: 350ms ease-in-out;
+
+  /* Service Grid Specific Variables */
+  --services-card-bg: var(--color-white);
+  --services-card-radius: var(--border-radius-2xl);
+  --services-card-padding: var(--spacing-2xl);
+  --services-card-shadow: var(--shadow-md);
+  --services-card-shadow-hover: var(--shadow-xl);
+  --services-card-lift: -8px;
+  --services-transition: var(--transition-normal);
+  
+  /* Service Category Colors - Healthcare Inspired Palette */
+  --color-processes: #f59e0b;    /* Amber */
+  --color-data: #8b5cf6;        /* Purple */
+  --color-customer: #10b981;     /* Emerald */
+  --color-operations: #3498db;   /* Using existing secondary color */
+  --color-trends: #e74c3c;      /* Using existing accent color */
+  --color-scale: #6366f1;       /* Indigo */
+}
